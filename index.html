@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Undangan Pernikahan - Aliyah & Risan</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  overflow-x: hidden;
+  background: #0a0a0a;
+  color: #f4e8d0;
+  font-family: 'Cormorant Garamond', serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f4d97a;
+  --gold-dark: #8b6914;
+  --cream: #f4e8d0;
+  --dark: #0a0a0a;
+  --deep-green: #1a3a2e;
+  --emerald: #0f2a20;
+}
+
+/* ===== COVER / OPENING SCREEN ===== */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #0a1a15 0%, #1a3a2e 50%, #0a0a0a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  perspective: 1000px;
+}
+
+.cover.hidden {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: -10%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(212,175,55,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(212,175,55,0.1) 0%, transparent 40%);
+  transition: transform 0.3s ease-out;
+}
+
+.cover-ornament-top, .cover-ornament-bottom {
+  position: absolute;
+  width: 90%;
+  max-width: 400px;
+  opacity: 0.6;
+  transition: transform 0.3s ease-out;
+}
+
+.cover-ornament-top { top: 5%; }
+.cover-ornament-bottom { bottom: 5%; transform: rotate(180deg); }
+
+.cover-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+}
+
+.cover-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(212,175,55,0.5);
+}
+
+.cover-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  color: var(--cream);
+  opacity: 0.7;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.cover-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(212,175,55,0.4);
+}
+
+.cover-amp {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: var(--gold-light);
+  margin: 0.5rem 0;
+}
+
+.cover-subtitle {
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--cream);
+  margin-top: 2rem;
+  opacity: 0.8;
+}
+
+.cover-date {
+  margin-top: 1.5rem;
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  display: inline-block;
+  color: var(--cream);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+}
+
+.cover-invited {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--cream);
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+}
+
+.cover-guest {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.btn-open {
+  margin-top: 2.5rem;
+  padding: 0.9rem 2.5rem;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  border: none;
+  border-radius: 50px;
+  color: #0a0a0a;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: all 0.3s;
+  animation: pulseGold 2s infinite;
+}
+
+.btn-open:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(212,175,55,0.6);
+}
+
+.btn-open i { margin-right: 8px; }
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 10px 30px rgba(212,175,55,0.4), inset 0 1px 0 rgba(255,255,255,0.3); }
+  50% { box-shadow: 0 10px 40px rgba(212,175,55,0.8), inset 0 1px 0 rgba(255,255,255,0.3); }
+}
+
+/* Floating Islamic ornaments */
+.float-ornament {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0.15;
+  font-size: 2rem;
+  animation: floatOrn 6s ease-in-out infinite;
+}
+
+@keyframes floatOrn {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+/* ===== SECTION BASE ===== */
+section {
+  position: relative;
+  padding: 5rem 1.5rem;
+  overflow: hidden;
+}
+
+.section-bg {
+  position: absolute;
+  inset: -5%;
+  z-index: 0;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+/* Islamic pattern background */
+.islamic-pattern {
+  background-color: #0a0a0a;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(212,175,55,0.08) 0%, transparent 30%),
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(212,175,55,0.03) 40px, rgba(212,175,55,0.03) 41px),
+    repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(212,175,55,0.03) 40px, rgba(212,175,55,0.03) 41px);
+}
+
+/* ===== BISMILLAH SECTION ===== */
+.bismillah-section {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, #0a1a15 0%, #0a0a0a 100%);
+}
+
+.bismillah-arabic {
+  font-family: 'Scheherazade New', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(212,175,55,0.3);
+  line-height: 1.8;
+}
+
+.bismillah-trans {
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.8;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.divider-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 300px;
+}
+
+.divider-gold .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-gold i {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+/* ===== QUOTE SECTION ===== */
+.quote-section {
+  text-align: center;
+  background: linear-gradient(180deg, #0a0a0a 0%, #0a1a15 100%);
+}
+
+.quote-section .section-bg {
+  background-image: 
+    radial-gradient(circle at 30% 40%, rgba(212,175,55,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(212,175,55,0.05) 0%, transparent 50%);
+}
+
+.quote-label {
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--cream);
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.quote-text::before,
+.quote-text::after {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 4rem;
+  position: absolute;
+  opacity: 0.4;
+  line-height: 1;
+}
+
+.quote-text::before { content: '"'; top: -10px; left: 0; }
+.quote-text::after { content: '"'; bottom: -40px; right: 0; }
+
+/* ===== COUPLE SECTION ===== */
+.couple-section {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: linear-gradient(180deg, #0a1a15 0%, #0a0a0a 100%);
+}
+
+.couple-title-arabic {
+  font-family: 'Scheherazade New', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.couple-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+  color: var(--cream);
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+.couple-card {
+  margin: 2rem 0 3rem;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, rgba(26,58,46,0.4) 0%, rgba(10,10,10,0.6) 100%);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 20px;
+  position: relative;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212,175,55,0.2);
+}
+
+.couple-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.photo-frame {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  box-shadow: 0 15px 40px rgba(212,175,55,0.3);
+  position: relative;
+  animation: rotateGlow 8s linear infinite;
+}
+
+@keyframes rotateGlow {
+  0% { box-shadow: 0 15px 40px rgba(212,175,55,0.3); }
+  50% { box-shadow: 0 15px 50px rgba(212,175,55,0.5); }
+  100% { box-shadow: 0 15px 40px rgba(212,175,55,0.3); }
+}
+
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: #1a3a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(212,175,55,0.4);
+  font-size: 4rem;
+  border: 3px solid #0a0a0a;
+  overflow: hidden;
+}
+
+.couple-arabic {
+  font-family: 'Scheherazade New', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.couple-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: var(--gold-light);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 2px 10px rgba(212,175,55,0.3);
+}
+
+.couple-nickname {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  color: var(--cream);
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.couple-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--cream);
+  opacity: 0.85;
+  padding: 0 0.5rem;
+}
+
+.couple-desc strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.couple-address {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--cream);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.couple-address i {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+.amp-divider {
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  color: var(--gold);
+  margin: 2rem 0;
+  text-shadow: 0 0 30px rgba(212,175,55,0.5);
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+/* ===== EVENT SECTION ===== */
+.event-section {
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #0a0a0a 0%, #0a1a15 100%);
+}
+
+.event-title-ar {
+  font-family: 'Scheherazade New', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.event-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+  color: var(--cream);
+  opacity: 0.7;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+.event-card {
+  margin: 2rem 0;
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(135deg, rgba(26,58,46,0.5) 0%, rgba(10,10,10,0.7) 100%);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 20px;
+  position: relative;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.event-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  font-size: 1.8rem;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+}
+
+.event-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+.event-date {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--gold);
+  margin: 1rem 0;
+}
+
+.event-hijri {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.event-info {
+  margin: 1rem 0;
+  font-size: 1rem;
+  color: var(--cream);
+}
+
+.event-info .label {
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.event-info .value {
+  font-size: 1.1rem;
+  color: var(--cream);
+}
+
+.event-separator {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem auto;
+  opacity: 0.5;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(135deg, rgba(26,58,46,0.6), rgba(10,10,10,0.6));
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.countdown-item {
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.countdown-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 600;
+  text-shadow: 0 0 15px rgba(212,175,55,0.4);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+  opacity: 0.7;
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+}
+
+/* ===== INVITED SECTION ===== */
+.invited-section {
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #0a1a15 0%, #0a0a0a 100%);
+}
+
+.invited-list {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(26,58,46,0.4), rgba(10,10,10,0.6));
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.invited-name {
+  padding: 0.8rem 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+  transition: all 0.3s;
+}
+
+.invited-name:last-child { border-bottom: none; }
+
+.invited-name i {
+  color: var(--gold);
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+.invited-family {
+  margin-top: 2rem;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+
+/* ===== CLOSING ===== */
+.closing-section {
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #0a0a0a 0%, #0a1a15 100%);
+}
+
+.closing-arabic {
+  font-family: 'Scheherazade New', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.closing-text {
+  font-style: italic;
+  color: var(--cream);
+  opacity: 0.85;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.closing-signature {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--cream);
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+.closing-bride-groom {
+  margin-top: 1rem;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px var(--gold);
+  animation: particleFloat 8s infinite;
+}
+
+@keyframes particleFloat {
+  0% { opacity: 0; transform: translateY(100vh) translateX(0); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-10vh) translateX(50px); }
+}
+
+/* ===== MUSIC CONTROL ===== */
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 5px 20px rgba(212,175,55,0.4);
+  animation: rotateMusic 5s linear infinite;
+  color: #0a0a0a;
+  font-size: 1.2rem;
+}
+
+.music-control.paused {
+  animation-play-state: paused;
+}
+
+@keyframes rotateMusic {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== ORNAMENTS SVG ===== */
+.corner-ornament {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  opacity: 0.4;
+}
+
+.corner-ornament.top-left { top: 10px; left: 10px; }
+.corner-ornament.top-right { top: 10px; right: 10px; transform: scaleX(-1); }
+.corner-ornament.bottom-left { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.corner-ornament.bottom-right { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+/* Fade in animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3D Effect Layers */
+.parallax-layer {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* ====== MOSQUE SILHOUETTE ====== */
+.mosque-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 380px) {
+  .cover-title { font-size: 3rem; }
+  .couple-name { font-size: 2.5rem; }
+  .amp-divider { font-size: 4rem; }
+  .countdown-value { font-size: 1.5rem; }
+  .photo-frame { width: 150px; height: 150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- ============ COVER SCREEN ============ -->
+<div class="cover" id="cover">
+  <div class="cover-bg" data-depth="0.3"></div>
+  
+  <!-- Floating Islamic ornaments -->
+  <i class="fas fa-star-and-crescent float-ornament" style="top: 10%; left: 10%; animation-delay: 0s;"></i>
+  <i class="fas fa-mosque float-ornament" style="top: 20%; right: 15%; animation-delay: 1s; font-size: 2.5rem;"></i>
+  <i class="fas fa-moon float-ornament" style="bottom: 15%; left: 15%; animation-delay: 2s;"></i>
+  <i class="fas fa-star float-ornament" style="bottom: 25%; right: 10%; animation-delay: 3s;"></i>
+  <i class="fas fa-heart float-ornament" style="top: 50%; left: 5%; animation-delay: 4s; color: #d4af37;"></i>
+  
+  <!-- Top Ornament SVG -->
+  <svg class="cover-ornament-top" data-depth="0.5" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#d4af37" stroke-width="1.5">
+    <path d="M50,50 Q100,20 150,50 T250,50 T350,50"/>
+    <circle cx="200" cy="50" r="15" fill="#d4af37" opacity="0.3"/>
+    <circle cx="200" cy="50" r="8"/>
+    <!-- BENTUK BINTANG -->
+    <path d="M200,40 L205,50 L215,50 L207,57 L210,67 L200,61 L190,67 L193,57 L185,50 L195,50 Z" fill="#d4af37" opacity="0.5"/>
+    <path d="M100,50 L90,40 M100,50 L90,60 M300,50 L310,40 M300,50 L310,60"/>
+  </g>
+</svg>
+  
+  <svg class="cover-ornament-bottom" data-depth="0.5" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#d4af37" stroke-width="1.5">
+    <path d="M50,50 Q100,20 150,50 T250,50 T350,50"/>
+    <circle cx="200" cy="50" r="15" fill="#d4af37" opacity="0.3"/>
+    <circle cx="200" cy="50" r="8"/>
+    <!-- BENTUK BINTANG -->
+    <path d="M200,40 L205,50 L215,50 L207,57 L210,67 L200,61 L190,67 L193,57 L185,50 L195,50 Z" fill="#d4af37" opacity="0.5"/>
+  </g>
+</svg>
+  
+  <div class="cover-content" data-depth="1">
+    <div class="cover-arabic">بسم الله الرحمن الرحيم</div>
+    <div class="cover-label">The Wedding Of</div>
+    <div class="cover-title">Aliyah</div>
+    <div class="cover-amp">&</div>
+    <div class="cover-title">Risan</div>
+    <div class="cover-date">07 Dzulhijjah 1447 H<br>24 Mei 2026 M</div>
+    <div class="cover-invited">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+    <div class="cover-guest" id="guestName">Tamu Undangan</div>
+    <button class="btn-open" onclick="openInvitation()">
+      <i class="fas fa-envelope-open"></i> Buka Undangan
+    </button>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="main-wrap">
+
+  <!-- BISMILLAH -->
+  <section class="bismillah-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.3"></div>
+    <div class="section-content parallax-layer" data-depth="0.6">
+      <div class="bismillah-arabic fade-in">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="divider-gold">
+        <div class="line"></div>
+        <i class="fas fa-star-and-crescent"></i>
+        <div class="line"></div>
+      </div>
+      <div class="bismillah-trans fade-in">
+        Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang
+      </div>
+      <div class="bismillah-arabic fade-in" style="font-size: 1.5rem; margin-top: 2rem; line-height: 1.8;">
+        وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+      </div>
+      <div class="bismillah-trans fade-in" style="margin-top: 1rem;">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+      </div>
+      <div class="bismillah-trans fade-in" style="margin-top: 0.5rem; font-size: 0.85rem;">
+        (QS. Ar-Rum: 21)
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.3"></div>
+    <div class="section-content parallax-layer" data-depth="0.7">
+      <div class="divider-gold">
+        <div class="line"></div>
+        <i class="fas fa-heart"></i>
+        <div class="line"></div>
+      </div>
+      <div class="quote-label fade-in">Untaian Kata</div>
+      <div class="quote-text fade-in">
+        Dia yang Allah gariskan untukmu,<br>
+        takkan pernah terlewat dari takdirmu.<br>
+        Sejauh apa pun engkau pergi,<br>
+        sebesar apa pun engkau membenci,<br>
+        langit akan tetap menemukan cara<br>
+        untuk mempersatukan kalian kembali.<br><br>
+        Namun jika Allah tidak meridhai,<br>
+        seberapa dekat pun engkau mendekat,<br>
+        seletih apa pun engkau mengejar,<br>
+        kelak engkau tetap akan ditinggalkan.<br><br>
+        by: Aliyah
+      </div>
+      <div class="divider-gold">
+        <div class="line"></div>
+        <i class="fas fa-heart"></i>
+        <div class="line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPLE -->
+  <section class="couple-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.2"></div>
+    <div class="section-content parallax-layer" data-depth="0.8">
+      <div class="couple-title-arabic fade-in">مَعَ دَعْوَةٍ لِلْوَلِيمَةِ</div>
+      <div class="couple-title fade-in">The Bride & Groom</div>
+      
+      <!-- BRIDE (Mempelai Wanita - didahulukan) -->
+      <div class="couple-card fade-in">
+        <div class="photo-frame parallax-layer" data-depth="1.5">
+          <div class="photo-inner">
+  <img src="https://lh3.googleusercontent.com/u/0/d/1uD0V4zckYoB4vXv58-DZDUl1cxhUc4Pj" alt="Aliyah"style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        </div>
+        <div class="couple-arabic">عالية</div>
+        <div class="couple-name">Aliyah</div>
+        <div class="couple-nickname">Mempelai Wanita</div>
+        <div class="couple-desc">
+          Putri Pertama dari<br>
+          <strong>Bapak Ridho'i & Ibu Subaidah</strong>
+        </div>
+        <div class="couple-address">
+          <i class="fas fa-map-marker-alt"></i>
+          Jhrembhe Bere' Kr. Nangkah
+        </div>
+      </div>
+
+      <div class="amp-divider fade-in">&</div>
+
+      <!-- GROOM -->
+      <div class="couple-card fade-in">
+        <div class="photo-frame parallax-layer" data-depth="1.5">
+          <div class="photo-inner">
+  <img src="https://lh3.googleusercontent.com/u/0/d/1WFpsSE2iktAWoloItFhrN48i2wazCvqj" alt="M. Risan"style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        </div>
+        <div class="couple-arabic">محمد ريسن</div>
+        <div class="couple-name">M. Risan</div>
+        <div class="couple-nickname">Mempelai Pria</div>
+        <div class="couple-desc">
+          Putra Pertama dari<br>
+          <strong>Bapak Halili & Ibu Manisa</strong>
+        </div>
+        <div class="couple-address">
+          <i class="fas fa-map-marker-alt"></i>
+          Panteh Kr. Panasan
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT -->
+  <section class="event-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.3"></div>
+    <div class="section-content parallax-layer" data-depth="0.7">
+      <div class="event-title-ar fade-in">وَلِيْمَةُ الْعُرْسِ</div>
+      <div class="event-title fade-in">Save The Date</div>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-wrap fade-in">
+        <div class="countdown-item">
+          <div class="countdown-value" id="cd-days">00</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cd-hours">00</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cd-minutes">00</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="cd-seconds">00</div>
+          <div class="countdown-label">Detik</div>
+        </div>
+      </div>
+
+      <!-- AKAD -->
+      <div class="event-card fade-in">
+        <div class="event-icon"><i class="fas fa-mosque"></i></div>
+        <div class="event-name">Akad Nikah</div>
+        <div class="event-separator"></div>
+        <div class="event-info">
+          <div class="label">Hari</div>
+          <div class="value">Ahad</div>
+        </div>
+        <div class="event-date">24 Mei 2026</div>
+        <div class="event-hijri">٠٧ ذو الحجة ١٤٤٧ هـ<br>07 Dzulhijjah 1447 H</div>
+        <div class="event-info">
+          <div class="label">Pukul</div>
+          <div class="value">08:00 WIB</div>
+        </div>
+        <div class="event-separator"></div>
+        <div class="event-info">
+          <div class="label">Tempat</div>
+          <div class="value"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Jhrembhe Bere' Kr. Nangkah</div>
+        </div>
+      </div>
+
+      <!-- RESEPSI -->
+      <div class="event-card fade-in">
+        <div class="event-icon"><i class="fas fa-ring"></i></div>
+        <div class="event-name">Walimatul 'Ursy</div>
+        <div class="event-separator"></div>
+        <div class="event-info">
+          <div class="label">Hari</div>
+          <div class="value">Ahad</div>
+        </div>
+        <div class="event-date">24 Mei 2026</div>
+        <div class="event-hijri">٠٧ ذو الحجة ١٤٤٧ هـ<br>07 Dzulhijjah 1447 H</div>
+        <div class="event-info">
+          <div class="label">Pukul</div>
+          <div class="value">07:30 WIB - Selesai</div>
+        </div>
+        <div class="event-separator"></div>
+        <div class="event-info">
+          <div class="label">Tempat</div>
+          <div class="value"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Jhrembhe Bere' Kr. Nangkah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITED -->
+  <section class="invited-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.3"></div>
+    <div class="section-content parallax-layer" data-depth="0.7">
+      <div class="couple-title-arabic fade-in">وَكَذَلِكَ نَدْعُو</div>
+      <div class="couple-title fade-in">Turut Mengundang</div>
+      
+      <div class="invited-list fade-in">
+        <div class="invited-name"><i class="fas fa-star"></i>Siti Karimah</div>
+        <div class="invited-name"><i class="fas fa-star"></i>Romlahul Husna</div>
+        <div class="invited-name"><i class="fas fa-star"></i>Mamlu'ah</div>
+        <div class="invited-name"><i class="fas fa-star"></i>Amiriyah</div>
+        <div class="invited-name"><i class="fas fa-star"></i>Noer Asyifa</div>
+      </div>
+      <div class="invited-family fade-in">~ Kami Sekeluarga ~</div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing-section islamic-pattern">
+    <div class="section-bg parallax-layer" data-depth="0.3"></div>
+    <div class="section-content parallax-layer" data-depth="0.7">
+      <div class="divider-gold">
+        <div class="line"></div>
+        <i class="fas fa-mosque"></i>
+        <div class="line"></div>
+      </div>
+      
+      <div class="closing-arabic fade-in">
+        بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+      </div>
+      
+      <div class="closing-text fade-in">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+      </div>
+      
+      <div class="closing-text fade-in" style="font-size: 0.9rem;">
+        Atas kehadiran dan doa restunya, kami sekeluarga mengucapkan terima kasih.
+      </div>
+      
+      <div class="divider-gold">
+        <div class="line"></div>
+        <i class="fas fa-heart"></i>
+        <div class="line"></div>
+      </div>
+      
+      <div class="closing-signature fade-in">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
+      <div class="closing-signature fade-in" style="margin-top: 2rem;">Kami Yang Berbahagia</div>
+      <div class="closing-bride-groom fade-in">Aliyah & Risan</div>
+      
+      <div class="divider-gold" style="margin-top: 3rem;">
+        <div class="line"></div>
+        <i class="fas fa-star-and-crescent"></i>
+        <div class="line"></div>
+      </div>
+      
+      <div style="margin-top: 2rem; font-size: 0.75rem; opacity: 0.5; letter-spacing: 0.2em;">
+        ©2026 WEDDING INVITATION<br>
+        Created By:4rD
+        
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Music Control -->
+<div class="music-control play" id="musicControl" auto on="toggleMusic()">
+  <i class="fas fa-music" id="musicIcon"></i>
+</div>
+
+<!-- Background Music (Islamic Nasheed) -->
+<audio id="bgMusic" loop>
+  <source src="https://on.soundcloud.com/iD7fLhrIrXAM2FG2Bn" type="audio/mpeg">
+</audio>
+
+<script>
+// ============ OPEN INVITATION ============
+function openInvitation() {
+  const cover = document.getElementById('cover');
+  cover.classList.add('hidden');
+  document.body.style.overflow = 'auto';
+  
+  // Auto-play music
+  const music = document.getElementById('bgMusic');
+  const control = document.getElementById('musicControl');
+  const icon = document.getElementById('musicIcon');
+  music.volume = 0.4;
+  music.play().then(() => {
+    control.classList.remove('paused');
+    icon.classList.remove('fa-music');
+    icon.classList.add('fa-pause');
+  }).catch(() => {});
+  
+  setTimeout(() => { cover.style.display = 'none'; }, 1200);
+  
+  // Trigger observer for visible elements
+  setTimeout(triggerFadeIn, 300);
+}
+
+// ============ TOGGLE MUSIC ============
+function toggleMusic() {
+  const music = document.getElementById('bgMusic');
+  const control = document.getElementById('musicControl');
+  const icon = document.getElementById('musicIcon');
+  
+  if (music.paused) {
+    music.play();
+    control.classList.remove('paused');
+    icon.classList.remove('fa-music');
+    icon.classList.add('fa-pause');
+  } else {
+    music.pause();
+    control.classList.add('paused');
+    icon.classList.remove('fa-pause');
+    icon.classList.add('fa-music');
+  }
+}
+
+// Initial body overflow lock
+document.body.style.overflow = 'hidden';
+
+// ============ URL PARAMETER FOR GUEST NAME ============
+const urlParams = new URLSearchParams(window.location.search);
+const guestName = urlParams.get('to') || urlParams.get('guest');
+if (guestName) {
+  document.getElementById('guestName').textContent = decodeURIComponent(guestName);
+}
+
+// ============ COUNTDOWN ============
+const weddingDate = new Date('2026-05-24T08:00:00+07:00').getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  
+  if (distance < 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-minutes').textContent = '00';
+    document.getElementById('cd-seconds').textContent = '00';
+    return;
+  }
+  
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ============ 3D PARALLAX EFFECT (Device Motion + Mouse) ============
+let tiltX = 0, tiltY = 0;
+let targetX = 0, targetY = 0;
+
+// Device orientation for mobile
+function handleOrientation(event) {
+  if (event.beta === null || event.gamma === null) return;
+  
+  // beta: front-back tilt (-180 to 180)
+  // gamma: left-right tilt (-90 to 90)
+  targetY = Math.max(-20, Math.min(20, event.beta - 30)) / 20; // normalize
+  targetX = Math.max(-20, Math.min(20, event.gamma)) / 20;
+}
+
+// Request permission for iOS 13+
+function requestMotionPermission() {
+  if (typeof DeviceOrientationEvent !== 'undefined' && 
+      typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission()
+      .then(response => {
+        if (response === 'granted') {
+          window.addEventListener('deviceorientation', handleOrientation);
+        }
+      })
+      .catch(console.error);
+  } else {
+    window.addEventListener('deviceorientation', handleOrientation);
+  }
+}
+
+// Mouse movement for desktop
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  targetX = x;
+  targetY = y;
+});
+
+// Smooth animation loop
+function animateParallax() {
+  tiltX += (targetX - tiltX) * 0.08;
+  tiltY += (targetY - tiltY) * 0.08;
+  
+  // Apply to all parallax layers
+  document.querySelectorAll('[data-depth]').forEach(el => {
+    const depth = parseFloat(el.getAttribute('data-depth'));
+    const moveX = tiltX * 20 * depth;
+    const moveY = tiltY * 20 * depth;
+    const rotX = -tiltY * 3 * depth;
+    const rotY = tiltX * 3 * depth;
+    
+    el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  });
+  
+  requestAnimationFrame(animateParallax);
+}
+
+animateParallax();
+
+// Try to add orientation on open
+document.addEventListener('click', function initMotion() {
+  requestMotionPermission();
+  document.removeEventListener('click', initMotion);
+}, { once: true });
+
+// ============ PARTICLES ============
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 8 + 's';
+    particle.style.animationDuration = (5 + Math.random() * 5) + 's';
+    const size = 2 + Math.random() * 3;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    container.appendChild(particle);
+  }
+}
+createParticles();
+
+// ============ FADE IN ON SCROLL ============
+function triggerFadeIn() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// ============ PREVENT PINCH ZOOM ============
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
